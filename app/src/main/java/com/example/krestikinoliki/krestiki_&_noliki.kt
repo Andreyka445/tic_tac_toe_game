@@ -41,7 +41,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun TicTacToeGame() {
     var board by remember { mutableStateOf(Array(3) { Array(3) { "" } }) }
-    var currentPlayer by remember { mutableStateOf("X") }
+    var currentPlayer by remember { mutableStateOf("x") }
     var gameOver by remember { mutableStateOf(false) }
     var winner by remember { mutableStateOf("") }
 
@@ -52,15 +52,15 @@ fun TicTacToeGame() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Крестики-Нолики",
-            fontSize = 24.sp,
+            text = "тик так тое зе гейм",
+            fontSize = 30.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(bottom = 16.dp)
         )
 
         if (gameOver) {
             Text(
-                text = if (winner.isNotEmpty()) "Победитель: $winner!" else "Ничья!",
+                text = if (winner.isNotEmpty()) "победитель: $winner!" else "ничья!",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -68,8 +68,8 @@ fun TicTacToeGame() {
             )
         } else {
             Text(
-                text = "Ходит: $currentPlayer",
-                fontSize = 18.sp,
+                text = "сейчас ходит: $currentPlayer",
+            fontSize = 18.sp,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
         }
@@ -77,7 +77,7 @@ fun TicTacToeGame() {
         // поле
         Column(
             modifier = Modifier
-                .border(2.dp, Color.Gray, RoundedCornerShape(8.dp))
+                .border(2.dp, Color.Red, RoundedCornerShape(8.dp))
                 .padding(8.dp)
         ) {
             for (i in 0..2) {
@@ -87,20 +87,20 @@ fun TicTacToeGame() {
                         Button(
                             onClick = {
                                 if (cellValue.isEmpty() && !gameOver) {
-                                    // Делаем ход
+                                    // ходим
                                     val newBoard = board.map { it.clone() }.toTypedArray()
                                     newBoard[i][j] = currentPlayer
                                     board = newBoard
 
-                                    // Проверяем победу
+                                    // вин чек
                                     if (checkWin(newBoard, currentPlayer)) {
                                         winner = currentPlayer
                                         gameOver = true
                                     } else if (isBoardFull(newBoard)) {
                                         gameOver = true
                                     } else {
-                                        // Меняем игрока
-                                        currentPlayer = if (currentPlayer == "X") "O" else "X"
+                                        // смена игроков
+                                        currentPlayer = if (currentPlayer == "x") "o" else "x"
                                     }
                                 }
                             },
@@ -126,7 +126,7 @@ fun TicTacToeGame() {
             onClick = {
                 // сброс
                 board = Array(3) { Array(3) { "" } }
-                currentPlayer = "X"
+                currentPlayer = "x"
                 gameOver = false
                 winner = ""
             },
@@ -134,7 +134,7 @@ fun TicTacToeGame() {
                 .width(200.dp)
                 .height(50.dp)
         ) {
-            Text("Новая игра")
+            Text("играть снова")
         }
     }
 }

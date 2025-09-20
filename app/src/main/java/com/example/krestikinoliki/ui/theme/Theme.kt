@@ -1,6 +1,5 @@
 package com.example.krestikinoliki.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -53,6 +52,14 @@ fun KrestikinolikiTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        content = content
+    )
+}
+@Composable
+fun KrestikinolikiTheme(
+    content: @Composable () -> Unit
+) {
+    MaterialTheme(
         content = content
     )
 }
